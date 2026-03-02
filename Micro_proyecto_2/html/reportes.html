@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reportes - ACME</title>
+    <link rel="stylesheet" href="../CssDashboard.css">
+    <link rel="stylesheet" href="../Css/reportes.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="contenedor-dashboard">
+
+    <aside class="barra-lateral">
+        <h2 class="logo">ACME</h2>
+
+   <nav class="menu">
+    <a href="index.html"><img src="../Dashboard/home.png" class="menu-icon"> Home</a>
+    <a href="productos.html"><img src="../Dashboard/camisa.png" class="menu-icon"> Productos</a>
+    <a href="categorias.html"><img src="../Dashboard/tienda.png" class="menu-icon"> Categorías</a>
+    <a href="orden.html"><img src="../Dashboard/mas.png" class="menu-icon"> Nueva orden</a>
+    <a href="nuevoProducto.html"><img src="../Dashboard/mas.png" class="menu-icon"> Nuevo producto</a>
+    <a href="reportes.html" class="active"><img src="../Dashboard/factura.png" class="menu-icon"> Reportes</a>
+    <a href="#"><img src="../Dashboard/ajustes.png" class="menu-icon"> Settings</a>
+    
+</nav>
+
+       
+        <a href="../principal.html" class="cerrar-sesion">
+            <img src="../Dashboard/salir.png" alt="Salir" class="menu-icon">
+            Cerrar sesión
+        </a>
+    </aside>
+    <main class="contenido-principal">
+        <div class="contenedor-logo">
+            <img src="../Dashboard/logo2.png" class="logo-principal" alt="ACME logo">
+        </div>
+        <h1>Reportes</h1>
+        
+        <!-- simplified flex layout for metrics, only basic text values
+             the .metricas-container and .metrica-card classes are still
+             present to preserve the flexbox styling defined in reportes.css -->
+        <div class="metricas-container">
+            <div class="metrica-card">
+                <p>Ventas Totales: <strong>$120.000.000</strong></p>
+            </div>
+            <div class="metrica-card">
+                <p>Cotizaciones: <strong>30</strong></p>
+            </div>
+            <div class="metrica-card">
+                <p>Ingresos: <strong>$20.000,00</strong></p>
+            </div>
+            <div class="metrica-card">
+                <p>Gastos: <strong>$10.000,00</strong></p>
+            </div>
+        </div>
+        
+        <div class="grafico-container">
+            <canvas id="graficoBarras"></canvas>
+        </div>
+        
+        <div class="boton-container">
+            <button class="btn-exportar">Exportar PDF</button>
+        </div>
+    </main>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('graficoBarras').getContext('2d');
+        const grafico = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['10 de octubre', '11 de octubre', '12 de octubre', '13 de octubre', '14 de octubre', '15 de octubre', '16 de octubre'],
+                datasets: [{
+                    label: 'Ventas',
+                    data: [30, 45, 35, 50, 40, 55, 38],
+                    backgroundColor: 'rgba(220, 220, 220, 0.8)',
+                    borderColor: 'rgba(200, 200, 200, 1)',
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

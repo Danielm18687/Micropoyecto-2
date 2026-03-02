@@ -1,0 +1,211 @@
+
+.formulario-cliente{
+    background:#fff;
+    padding:30px;
+    border-radius:8px;
+    max-width:450px;
+    margin:30px auto;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.formulario-cliente form{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+}
+
+.form-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.form-group label{
+    font-weight:600;
+    color:#333;
+    font-size:13px;
+}
+
+.form-group input{
+    padding:10px 12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+    font-size:13px;
+    font-family:Arial, sans-serif;
+}
+
+.form-group input:focus{
+    outline:none;
+    border-color:#1932e8;
+    box-shadow:0 0 4px rgba(25,50,232,0.2);
+}
+
+/* Botones */
+.form-actions{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.btn-guardar{
+    background:#1932e8;
+    color:#fff;
+    padding:12px 28px;
+    border:none;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s;
+    flex:1;
+    min-width:120px;
+}
+
+.btn-guardar:hover{
+    background:#0d1bb8;
+}
+
+.btn-eliminar{
+    background:#d90429;
+    color:#fff;
+    padding:12px 28px;
+    border:none;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s;
+    flex:1;
+    min-width:120px;
+}
+
+.btn-eliminar:hover{
+    background:#b80220;
+}
+
+.btn-agregar{
+    background:#1932e8;
+    color:#fff;
+    padding:12px 28px;
+    border:none;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background 0.2s;
+    flex:1;
+    min-width:160px;
+}
+
+.btn-agregar:hover{
+    background:#0d1bb8;
+}
+
+/* Responsive */
+@media only screen and (max-width: 400px) {
+    .formulario-cliente{
+        padding:20px;
+        margin:20px;
+    }
+    
+    .form-actions{
+        flex-direction:column;
+    }
+    
+    .btn-guardar,
+    .btn-eliminar,
+    .btn-agregar{
+        width:100%;
+    }
+}
+
+@media only screen and (min-width: 401px) and (max-width: 960px) {
+    .formulario-cliente{
+        max-width:500px;
+    }
+}
+  /*MOBILE*/
+
+@media only screen and (max-width: 400px) {
+
+    body{
+        flex-direction: column;
+    }
+
+ .sidebar{
+    width:220px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;  
+    padding:15px;
+}
+
+    .main{
+        padding:20px;
+    }
+
+    .form-container{
+        display:flex;
+        flex-direction: column;
+        width:100%;
+    }
+
+    .buttons{
+        flex-direction: column;
+        gap:10px;
+        width:100%;
+    }
+
+    button{
+        width:100%;
+    }
+
+    table{
+        font-size:12px;
+    }
+
+}
+/*TABLET*/
+
+@media only screen and (min-width: 401px) and (max-width: 960px) {
+
+    .sidebar{
+        width:180px;
+    }
+
+    .main{
+        padding:25px;
+    }
+
+    .form-container{
+        display:flex;
+        flex-direction: column;
+        max-width:400px;
+    }
+
+    .buttons{
+        display:flex;
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+}
+
+/*DESKTOP*/
+
+@media only screen and (min-width: 961px) {
+
+    .form-container{
+        display:flex;
+        flex-direction: column;
+        max-width:300px;
+    }
+
+    .buttons{
+        display:flex;
+        gap:20px;
+    }
+
+}

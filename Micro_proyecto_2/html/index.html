@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard ACME</title>
+    <base href="./">
+    <link rel="stylesheet" href="../CssDashboard.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="contenedor-dashboard">
+
+    <aside class="barra-lateral">
+        <h2 class="logo">ACME</h2>
+
+   <nav class="menu">
+    <a href="index.html" class="active"><img src="../Dashboard/home.png" class="menu-icon"> Home</a>
+    <a href="productos.html"><img src="../Dashboard/camisa.png" class="menu-icon"> Productos</a>
+    <a href="categorias.html"><img src="../Dashboard/tienda.png" class="menu-icon"> Categorías</a>
+    <a href="orden.html"><img src="../Dashboard/mas.png" class="menu-icon"> Nueva orden</a>
+    <a href="nuevoProducto.html"><img src="../Dashboard/mas.png" class="menu-icon"> Nuevo producto</a>
+    <a href="reportes.html"><img src="../Dashboard/factura.png" class="menu-icon"> Reportes</a>
+    <a href="#"><img src="../Dashboard/ajustes.png" class="menu-icon"> Settings</a>
+    
+</nav>
+
+       
+        <a href="../principal.html" class="cerrar-sesion">
+            <img src="../Dashboard/salir.png" alt="Salir" class="menu-icon">
+            Cerrar sesión
+        </a>
+    </aside>
+    <main class="contenido-principal">
+        <div class="contenedor-logo">
+            <img src="../Dashboard/logo2.png" class="logo-principal" alt="ACME logo">
+        </div>
+        <h1>Home</h1>
+        <p>Búsqueda reciente</p>
+
+        <div class="clientes-item">
+    <a href="./clientes.html" class="tarjeta">
+        <img src="../Dashboard/customer.png" class="icono-tarjeta">
+        <p>Clientes</p>
+    </a>
+
+    <a href="./proveedores.html" class="tarjeta productos-item">
+        <img src="../Dashboard/proveedor.png" class="icono-tarjeta">
+        <p>Proveedores</p>
+    </a>
+</div>
+
+
+        <div class="recomendados">
+            <p>Recomendado para ti</p>
+
+            <div class="recomendado">
+                <img src="../Dashboard/registrados.png" alt="Productos registrados">
+                <span>Productos Registrados</span>
+            </div>
+
+            <div class="recomendado">
+                <img src="../Dashboard/carrito.png" alt="Pedidos realizados">
+                <span>Pedidos Realizados</span>
+            </div>
+
+            <div class="recomendado">
+                <img src="../Dashboard/lista.png" alt="Lista proveedores">
+                <span>Lista Proveedores</span>
+            </div>
+
+            <div class="recomendado">
+                <img src="../Dashboard/catalogo.png" alt="Catálogo de productos">
+                <span>Catálogo de Productos</span>
+            </div>
+        </div>
+
+    </main>
+
+    </div>
+
+</body>
+</html>

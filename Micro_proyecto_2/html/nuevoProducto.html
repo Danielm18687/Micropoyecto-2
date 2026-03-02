@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Producto - ACME</title>
+    <link rel="stylesheet" href="../CssDashboard.css">
+    <link rel="stylesheet" href="../Css/nuevoProducto.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="contenedor-dashboard">
+
+        <aside class="barra-lateral">
+            <h2 class="logo">ACME</h2>
+
+            <nav class="menu">
+                <a href="index.html"><img src="../Dashboard/home.png" class="menu-icon"> Home</a>
+                <a href="productos.html"><img src="../Dashboard/camisa.png" class="menu-icon"> Productos</a>
+                <a href="categorias.html"><img src="../Dashboard/tienda.png" class="menu-icon"> Categorías</a>
+                <a href="orden.html"><img src="../Dashboard/mas.png" class="menu-icon"> Nueva orden</a>
+                <a href="nuevoProducto.html" class="active"><img src="../Dashboard/mas.png" class="menu-icon"> Nuevo producto</a>
+                <a href="reportes.html"><img src="../Dashboard/factura.png" class="menu-icon"> Reportes</a>
+                <a href="#"><img src="../Dashboard/ajustes.png" class="menu-icon"> Settings</a>
+            </nav>
+
+            <a href="../principal.html" class="cerrar-sesion">
+                <img src="../Dashboard/salir.png" alt="Salir" class="menu-icon">
+                Cerrar sesión
+            </a>
+        </aside>
+
+        <main class="contenido-principal">
+            <div class="contenedor-logo">
+                <img src="../Dashboard/logo2.png" class="logo-principal" alt="ACME logo">
+            </div>
+            <h1>Nuevo Producto</h1>
+            <form class="form-producto">
+                <div class="column">
+                    <label>Nombre*<input type="text" name="nombre" required></label>
+                    <label>Categoría*<input type="text" name="categoria" required></label>
+                    <label>Precio Entrada*<span class="input-with-symbol"><span>$</span><input type="number" name="precioEntrada" step="0.01" required></span></label>
+                    <label>Ubicación*<input type="text" name="ubicacion" required></label>
+                    <label>Cantidad Inicial*<input type="number" name="cantidadInicial" required></label>
+                    <label>Fotos de Producto*
+                        <div class="photo-input">
+                            <input type="file" name="fotos" accept="image/*" required>
+                        </div>
+                    </label>
+                </div>
+                <div class="column">
+                    <label>Código*<input type="text" name="codigo" required></label>
+                    <label>Stock*<input type="number" name="stock" required></label>
+                    <label>Precio Salida*<span class="input-with-symbol"><span>$</span><input type="number" name="precioSalida" step="0.01" required></span></label>
+                    <label>Disponibilidad en tiendas*<input type="text" name="disponibilidad" required></label>
+                    <label>Cantidad Mínima*<input type="number" name="cantidadMinima" required></label>
+                    <label>Descripción*<textarea name="descripcion" rows="4" required></textarea></label>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn-guardar">Guardar Producto</button>
+                </div>
+            </form>
+        </main>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,167 @@
+/* Estilos específicos para la página de Productos */
+
+body {
+    background: #f4f6fb;
+}
+
+.contenido-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.contenedor-logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-principal {
+    height: 78px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+/* Toolbar - Búsqueda y botón agregar */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.search-input {
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    flex: 1;
+    max-width: 400px;
+    background-color: #f9f9f9;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #1932e8;
+    background-color: #fff;
+}
+
+.btn-agregar-producto {
+    display: inline-block;
+    background: #1932e8;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.btn-agregar-producto:hover {
+    background: #1224b8;
+    box-shadow: 0 2px 8px rgba(25, 50, 232, 0.3);
+}
+
+/* Tabla de productos */
+.table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table thead {
+    background-color: #f9f9f9;
+}
+
+th {
+    text-align: left;
+    padding: 14px;
+    color: #666;
+    font-size: 13px;
+    font-weight: 600;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+td {
+    padding: 14px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 14px;
+    color: #333;
+}
+
+.product-img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+    vertical-align: middle;
+    margin-right: 12px;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+}
+
+.status.active {
+    background: #e7f0ff;
+    color: #1932e8;
+}
+
+.status.sold {
+    background: #f0f0f0;
+    color: #666;
+}
+
+.status.low {
+    background: #fff3e0;
+    color: #f57c00;
+}
+
+/* Responsive */
+@media only screen and (max-width: 400px) {
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-input {
+        min-width: 100%;
+    }
+
+    .add-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 10px;
+    }
+
+    .product-img {
+        width: 36px;
+        height: 36px;
+    }
+}

@@ -1,0 +1,155 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    to bottom,
+    #bfc2c7 50%,
+    #f0f0f0 50%
+  );
+}
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.logo img {
+  width: 200px;
+  margin-bottom: 10px;
+}
+
+.descripcion {
+  color: #666;
+}
+
+.btn-login {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background-color: #cfcfcf;
+  font-size: 16px;
+
+  text-decoration: none; 
+  color: black;
+  text-align: center;
+}
+.separador {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.separador span {
+  flex: 1;
+  height: 1px;
+  background-color: #999;
+}
+
+.redes {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+.redes img {
+  width: 30px;
+  cursor: pointer;
+}
+
+  /*MOBILE*/
+
+@media only screen and (max-width: 400px) {
+
+    body{
+        flex-direction: column;
+    }
+
+.sidebar{
+    width:220px;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;  
+    padding:15px;
+}
+
+    .main{
+        padding:20px;
+    }
+
+    .form-container{
+        display:flex;
+        flex-direction: column;
+        width:100%;
+    }
+
+    .buttons{
+        flex-direction: column;
+        gap:10px;
+        width:100%;
+    }
+
+    button{
+        width:100%;
+    }
+
+    table{
+        font-size:12px;
+    }
+
+}
+/*TABLET*/
+
+@media only screen and (min-width: 401px) and (max-width: 960px) {
+
+    .sidebar{
+        width:180px;
+    }
+
+    .main{
+        padding:25px;
+    }
+
+    .form-container{
+        display:flex;
+        flex-direction: column;
+        max-width:400px;
+    }
+
+    .buttons{
+        display:flex;
+        gap:15px;
+        flex-wrap:wrap;
+    }
+
+}
+
+/*DESKTOP*/
+
+@media only screen and (min-width: 961px) {
+
+    .form-container{
+        display:flex;
+        flex-direction: column;
+        max-width:300px;
+    }
+
+    .buttons{
+        display:flex;
+        gap:20px;
+    }
+
+}

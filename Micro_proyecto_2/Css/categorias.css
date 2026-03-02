@@ -1,0 +1,93 @@
+
+body {
+    background: #f4f6fb;
+}
+
+.contenido-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contenedor-logo {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.logo-principal {
+    height: 78px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 24px;
+    color: #222;
+}
+
+/* Category buttons spanning full width */
+.contenedor-categorias {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.category-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    padding: 16px 24px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #222;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+.category-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 16px rgba(25, 50, 232, 0.15);
+}
+
+.category-button .info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.cat-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cat-name {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.item-count {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Responsive */
+@media only screen and (max-width: 400px) {
+    .contenedor-categorias {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+    }
+
+    .contenido-principal {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
