@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="acmeApp">
+<head>
+    <meta charset="UTF-8">
+    <title ng-controller="ClienteController">{{tituloFormulario}} - ACME</title>
+    <link rel="stylesheet" href="../CssDashboard.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="contenedor-dashboard">
+
+        <aside class="barra-lateral">
+            <h2 class="logo">ACME</h2>
+
+            <nav class="menu">
+                <a href="index.html"><img src="../Dashboard/home.png" class="menu-icon" alt="Home"> Home</a>
+                <a href="productos.html"><img src="../Dashboard/camisa.png" class="menu-icon" alt="Productos"> Productos</a>
+                <a href="categorias.html"><img src="../Dashboard/tienda.png" class="menu-icon" alt="Categorías"> Categorías</a>
+                <a href="orden.html"><img src="../Dashboard/mas.png" class="menu-icon" alt="Nueva orden"> Nueva orden</a>
+                <a href="nuevoProducto.html"><img src="../Dashboard/mas.png" class="menu-icon" alt="Nuevo producto"> Nuevo producto</a>
+                <a href="proveedores.html"><img src="../Dashboard/ajustes.png" class="menu-icon" alt="Proveedores"> Proveedores</a>
+                <a href="clientes.html" class="active"><img src="../Dashboard/ajustes.png" class="menu-icon" alt="Clientes"> Clientes</a>
+                <a href="reportes.html"><img src="../Dashboard/factura.png" class="menu-icon" alt="Reportes"> Reportes</a>
+            </nav>
+
+            <a href="../principal.html" class="cerrar-sesion">
+                <img src="../Dashboard/salir.png" alt="Salir" class="menu-icon">
+                Cerrar sesión
+            </a>
+        </aside>
+
+        <main class="contenido-principal">
+            <div class="contenedor-logo">
+                <img src="../Dashboard/logo2.png" class="logo-principal" alt="ACME logo">
+            </div>
+            <h1 ng-controller="ClienteController">{{tituloFormulario}}</h1>
+            <form class="form-producto" ng-controller="ClienteController" ng-submit="guardarCliente()">
+                <div class="column">
+                    <label>Nombre*<input type="text" name="nombre" ng-model="cliente.nombre" required></label>
+                    <label>Documento*<input type="text" name="documento" ng-model="cliente.documento" required></label>
+                    <label>Teléfono*<input type="text" name="telefono" ng-model="cliente.telefono" required></label>
+                </div>
+                <div class="column">
+                    <label>Email*<input type="email" name="email" ng-model="cliente.email" required></label>
+                    <label>Dirección*<input type="text" name="direccion" ng-model="cliente.direccion" required></label>
+                    <label>Ciudad<input type="text" name="ciudad" ng-model="cliente.ciudad"></label>
+                </div>
+                <div class="actions">
+                    <button type="submit" class="btn-guardar" ng-controller="ClienteController">{{textoBtnGuardar}}</button>
+                    <a href="clientes.html" class="btn-cancelar" ng-controller="ClienteController">Cancelar</a>
+                </div>
+            </form>
+        </main>
+
+    </div>
+    <script src="../Java/utils.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script>
+        var app = angular.module('acmeApp', []);
+        app.controller('ClienteController', function($scope) {
+            $scope.cliente = {};
+            $scope.editandoCliente = false;
+            $scope.tituloFormulario = 'Nuevo Cliente';
+            $scope.textoBtnGuardar = 'Guardar Cliente';
+
+            // Obtener ID de la URL
+            var urlParams = new URLSearchParams(window.location.search);
+            var clienteId = urlParams.get('id');
+
+            // Si hay un ID, estamos editando
+            if (clienteId) {
+                $scope.editandoCliente = true;
+                $scope.tituloFormulario = 'Editar Cliente';
+                $scope.textoBtnGuardar = 'Guardar Cambios';
+
+                // Cargar datos del cliente a editar
+                try {
+                    var clientes = JSON.parse(localStorage.getItem('clientes') || '[]');
+                    var clienteEditar = clientes.find(c => c.id == clienteId);
+
+                    if (clienteEditar) {
+                        $scope.cliente = angular.copy(clienteEditar);
+                    } else {
+                        showAlert('Cliente no encontrado', 'error');
+                    }
+                } catch (e) {
+                    console.error('Error cargando cliente:', e);
+                    showAlert('Error al cargar el cliente', 'error');
+                }
+            }
+
+            $scope.guardarCliente = function() {
+                // Validar campos requeridos
+                if (!$scope.cliente.nombre || !$scope.cliente.documento || !$scope.cliente.email) {
+                    showAlert('Por favor complete todos los campos obligatorios', 'error');
+                    return;
+                }
+
+                try {
+                    var clientes = JSON.parse(localStorage.getItem('clientes') || '[]');
+
+                    if ($scope.editandoCliente) {
+                        // Editar cliente existente
+                        var index = clientes.findIndex(c => c.id == clienteId);
+                        if (index !== -1) {
+                            clientes[index] = {
+                                ...clientes[index],
+                                nombre: $scope.cliente.nombre,
+                                documento: $scope.cliente.documento,
+                                telefono: $scope.cliente.telefono,
+                                email: $scope.cliente.email,
+                                direccion: $scope.cliente.direccion,
+                                ciudad: $scope.cliente.ciudad
+                            };
+
+                            localStorage.setItem('clientes', JSON.stringify(clientes));
+                            showAlert('Cliente actualizado correctamente', 'success');
+                        }
+                    } else {
+                        // Crear nuevo cliente
+                        var nuevoCliente = {
+                            id: Date.now(), 
+                            nombre: $scope.cliente.nombre,
+                            documento: $scope.cliente.documento,
+                            telefono: $scope.cliente.telefono,
+                            email: $scope.cliente.email,
+                            direccion: $scope.cliente.direccion,
+                            ciudad: $scope.cliente.ciudad,
+                            fecha: new Date().toISOString()
+                        };
+
+                        clientes.push(nuevoCliente);
+                        localStorage.setItem('clientes', JSON.stringify(clientes));
+                        showAlert('Cliente guardado correctamente', 'success');
+                    }
+
+                    // Redirigir a clientes después de 1.5 segundos
+                    setTimeout(function() {
+                        $window.location.href = 'clientes.html';
+                    }, 1500);
+                } catch (e) {
+                    console.error('Error guardando cliente:', e);
+                    showAlert('Error al guardar el cliente', 'error');
+                }
+            };
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="acmeApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos - ACME</title>
+    <link rel="stylesheet" href="../CssDashboard.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <div class="contenedor-dashboard">
+
+    <aside class="barra-lateral">
+        <h2 class="logo">ACME</h2>
+
+   <nav class="menu">
+    <a href="index.html"><img src="../Dashboard/home.png" class="menu-icon" alt="Home"> Home</a>
+    <a href="productos.html" class="active"><img src="../Dashboard/camisa.png" class="menu-icon" alt="Productos"> Productos</a>
+    <a href="categorias.html"><img src="../Dashboard/tienda.png" class="menu-icon" alt="Categorías"> Categorías</a>
+    <a href="orden.html"><img src="../Dashboard/mas.png" class="menu-icon" alt="Nueva orden"> Nueva orden</a>
+    <a href="nuevoProducto.html"><img src="../Dashboard/mas.png" class="menu-icon" alt="Nuevo producto"> Nuevo producto</a>
+    <a href="proveedores.html"><img src="../Dashboard/inventario.svg" class="menu-icon" alt="Proveedores"> Proveedores</a>
+    <a href="clientes.html"><img src="../Dashboard/equipo.svg" class="menu-icon" alt="Clientes"> Clientes</a>
+    <a href="reportes.html"><img src="../Dashboard/factura.png" class="menu-icon" alt="Reportes"> Reportes</a>
+    <a href="javascript:void(0);" role="button"><img src="../Dashboard/ajustes.png" class="menu-icon" alt="Settings"> Settings</a>
+    
+</nav>
+
+       
+        <a href="../principal.html" class="cerrar-sesion">
+            <img src="../Dashboard/salir.png" alt="Salir" class="menu-icon">
+            Cerrar sesión
+        </a>
+    </aside>
+    <main class="contenido-principal">
+        <div class="contenedor-logo">
+            <img src="../Dashboard/logo2.png" class="logo-principal" alt="ACME logo">
+        </div>
+        <h1>Productos</h1>
+
+     
+        <div class="toolbar">
+            <input type="search" class="search-input" placeholder="Buscar" ng-controller="ProductosController" ng-model="searchTerm">
+            <a href="nuevoProducto.html" class="btn-agregar-producto">+ Agregar Producto</a>
+        </div>
+
+        <div class="table-container" ng-controller="ProductosController">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Status</th>
+                        <th>Stock</th>
+                        <th>Categoria</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-if="productos.length === 0">
+                        <td colspan="5" style="text-align: center; padding: 20px;">No hay productos disponibles. <a href="nuevoProducto.html">Crear uno nuevo</a></td>
+                    </tr>
+                    <tr ng-repeat="producto in productos | filter:{nombre: searchTerm}" 
+                        ng-class="getStatusClass(producto)">
+                        <td><img class="product-img" ng-src="{{producto.imagen || '../Producto/default-product.png'}}" alt="{{producto.nombre}}">{{producto.nombre}}</td>
+                        <td><span class="status" ng-class="getStatusClass(producto)">{{getStatusText(producto)}}</span></td>
+                        <td>{{producto.stock || 0}} in stock</td>
+                        <td>{{producto.categoria || 'Sin categoría'}}</td>
+                        <td style="text-align: center;">
+                            <a href="nuevoProducto.html?id={{producto.id}}" class="btn-editar" title="Editar">Editar</a>
+                            <button class="btn-eliminar" ng-click="eliminarProducto(producto.id)" title="Eliminar">Eliminar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    </div>
+
+    <script src="../Java/utils.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script>
+        var app = angular.module('acmeApp', []);
+        
+        app.controller('ProductosController', function($scope, $interval) {
+            $scope.productos = [];
+
+         
+            function cargarProductos() {
+                try {
+                    const productosGuardados = localStorage.getItem('productos');
+                    $scope.productos = productosGuardados ? JSON.parse(productosGuardados) : [];
+                } catch (e) {
+                    console.error('Error cargando productos:', e);
+                    $scope.productos = [];
+                }
+            }
+
+            // Cargar productos inicialmente
+            cargarProductos();
+
+            // Recargar productos cada 1 segundo para sincronización en tiempo real
+            $interval(cargarProductos, 1000);
+
+            // Función para determinar el estado del producto
+            $scope.getStatusText = function(producto) {
+                const stock = parseInt(producto.stock || 0);
+                if (stock === 0) {
+                    return 'Sold out';
+                } else if (stock <= 5) {
+                    return 'Low stock';
+                } else {
+                    return 'Active';
+                }
+            };
+
+            // Función para obtener la clase CSS del estado
+            $scope.getStatusClass = function(producto) {
+                const stock = parseInt(producto.stock || 0);
+                if (stock === 0) {
+                    return 'sold';
+                } else if (stock <= 5) {
+                    return 'low';
+                } else {
+                    return 'active';
+                }
+            };
+
+            // Eliminar producto
+            $scope.eliminarProducto = function(productId) {
+                if (confirm('¿Estás seguro de que deseas eliminar este producto?')) {
+                    try {
+                        // Filtrar el producto eliminado
+                        $scope.productos = $scope.productos.filter(p => p.id !== productId);
+                        
+                        // Guardar en localStorage
+                        localStorage.setItem('productos', JSON.stringify($scope.productos));
+                        showAlert('Producto eliminado correctamente', 'success');
+                    } catch (e) {
+                        console.error('Error eliminando producto:', e);
+                        showAlert('Error al eliminar el producto', 'error');
+                    }
+                }
+            };
+        });
+    </script>
+</body>
+</html>

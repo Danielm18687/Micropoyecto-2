@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="acmeOrdenApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva Orden - ACME</title>
+    <link rel="stylesheet" href="../CssDashboard.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body ng-controller="OrdenController">
+    <div class="contenedor-dashboard">
+
+    <aside class="barra-lateral">
+        <h2 class="logo">ACME</h2>
+
+   <nav class="menu">
+    <a href="index.html"><img src="../Dashboard/home.png" class="menu-icon" alt="Home"> Home</a>
+    <a href="productos.html"><img src="../Dashboard/camisa.png" class="menu-icon" alt="Productos"> Productos</a>
+    <a href="categorias.html"><img src="../Dashboard/tienda.png" class="menu-icon" alt="Categorías"> Categorías</a>
+    <a href="orden.html" class="active"><img src="../Dashboard/mas.png" class="menu-icon" alt="Nueva orden"> Nueva orden</a>
+    <a href="nuevoProducto.html"><img src="../Dashboard/mas.png" class="menu-icon" alt="Nuevo producto"> Nuevo producto</a>
+    <a href="proveedores.html"><img src="../Dashboard/inventario.svg" class="menu-icon" alt="Proveedores"> Proveedores</a>
+    <a href="clientes.html"><img src="../Dashboard/equipo.svg" class="menu-icon" alt="Clientes"> Clientes</a>
+    <a href="reportes.html"><img src="../Dashboard/factura.png" class="menu-icon" alt="Reportes"> Reportes</a>
+    <a href="javascript:void(0);" role="button"><img src="../Dashboard/ajustes.png" class="menu-icon" alt="Settings"> Settings</a>
+    
+</nav>
+
+       
+        <a href="../principal.html" class="cerrar-sesion">
+            <img src="../Dashboard/salir.png" alt="Salir" class="menu-icon">
+            Cerrar sesión
+        </a>
+    </aside>
+    <main class="contenido-principal">
+        <div class="contenedor-logo">
+            <img src="../Dashboard/logo2.png" class="logo-principal" alt="ACME logo">
+        </div>
+        <h1>Nueva Orden</h1>
+
+       
+        <div class="barra-herramientas">
+            <input type="text" class="buscador" placeholder="Buscar" ng-model="filtroCliente">
+            <button class="btn-agregar-orden" ng-click="abrirModalOrden()">+ Crear Orden</button>
+        </div>
+
+      
+        <div id="modalNuevaOrden" class="modal-overlay" ng-class="{activo: modalAbierto}">
+            <div class="modal-contenido">
+                <div class="modal-header">
+                    <h2>Información del Cliente</h2>
+                    <button type="button" class="modal-close" ng-click="cerrarModalOrden()">&times;</button>
+                </div>
+                <form id="formularioNuevaOrden" class="formulario-nueva-orden" ng-submit="guardarOrden()">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="cliente">Cliente:</label>
+                            <input type="text" id="cliente" name="cliente" placeholder="Nombre del cliente" ng-model="formulario.cliente" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" id="email" name="email" placeholder="Email del cliente" ng-model="formulario.email" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">Teléfono:</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Teléfono" ng-model="formulario.telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="estado">Estado:</label>
+                            <select id="estado" name="estado" ng-model="formulario.estado" required>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Completada">Completada</option>
+                                <option value="Cancelada">Cancelada</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notas">Notas:</label>
+                        <textarea id="notas" name="notas" placeholder="Notas adicionales..." ng-model="formulario.notas" rows="3"></textarea>
+                    </div>
+
+                    <div class="resumen-orden" id="resumenOrden" ng-if="productosSeleccionados.length > 0">
+                        <h3>Resumen de la Orden</h3>
+                        <div id="detallesResumen">
+                            <div class="detalle-producto" ng-repeat="producto in productosSeleccionados">
+                                <span class="nombre">{{producto.nombre}}</span>
+                                <span class="cantidad">x{{producto.cantidad}}</span>
+                                <span class="subtotal">${{(producto.precio * producto.cantidad).toFixed(2)}}</span>
+                            </div>
+                        </div>
+                        <p id="totalResumen" style="font-weight: bold; font-size: 16px; margin-top: 10px;">Total: ${{totalOrden.toFixed(2)}}</p>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-guardar">Guardar Orden</button>
+                        <button type="button" class="btn-cancelar" ng-click="cerrarModalOrden()">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="contenedor-productos">
+            <!-- Producto 1 -->
+            <div class="producto-card" ng-repeat="producto in productos">
+                <div class="producto-header">
+                    <div class="producto-info">
+                        <img ng-src="{{producto.imagen}}" alt="{{producto.nombre}}" class="producto-imagen">
+                        <div class="producto-detalles">
+                            <h3>{{producto.nombre}}</h3>
+                            <p class="precio">${{producto.precio}}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="producto-cantidad">
+                    <label>Cantidad:</label>
+                    <div class="cantidad-control">
+                        <button type="button" class="btn-menos" ng-click="decrementarCantidad($index)">-</button>
+                        <input type="number" ng-model="producto.cantidad" min="0" class="input-cantidad" aria-label="Cantidad">
+                        <button type="button" class="btn-mas" ng-click="incrementarCantidad($index)">+</button>
+                    </div>
+                    <button type="button" class="btn btn-danger" ng-click="eliminarProducto($index)">Eliminar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel de órdenes guardadas (oculto por defecto) -->
+        <div id="panelOrdenes" class="panel-ordenes" ng-show="mostrarPanelOrdenes">
+            <div class="panel-header">
+                <h2>Órdenes Registradas</h2>
+                <button type="button" class="btn-cerrar-panel" ng-click="togglePanelOrdenes()">✕</button>
+            </div>
+            <div class="tabla-contenedor">
+                <table id="tablaOrdenes" class="tabla-ordenes">
+                    <thead>
+                        <tr>
+                            <th>ID Orden</th>
+                            <th>Cliente</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Productos</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpoTablaOrdenes">
+                        <tr ng-if="ordenesFiltradas.length === 0" class="fila-vacia">
+                            <td colspan="9" style="text-align: center; padding: 20px;">No hay órdenes registradas.</td>
+                        </tr>
+                        <tr ng-repeat="orden in ordenesFiltradas">
+                            <td><strong>{{orden.id}}</strong></td>
+                            <td>{{orden.cliente}}</td>
+                            <td>{{orden.email}}</td>
+                            <td>{{orden.telefono}}</td>
+                            <td>
+                                <span ng-repeat="producto in orden.productos">
+                                    {{producto.nombre}} (x{{producto.cantidad}})<span ng-if="!$last">, </span>
+                                </span>
+                            </td>
+                            <td>${{orden.total}}</td>
+                            <td><span class="estado-badge" ng-class="'estado-' + (orden.estado | lowercase)">{{orden.estado}}</span></td>
+                            <td>{{orden.fecha}}</td>
+                            <td class="acciones">
+                                <button type="button" class="btn-editar" title="Editar" ng-click="editarOrden(orden.id)">✏️</button>
+                                <button type="button" class="btn-eliminar" title="Eliminar" ng-click="eliminarOrden(orden.id)">🗑️</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    </div>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="../Java/utils.js"></script>
+</body>
+</html>
